@@ -1,0 +1,72 @@
+# frameworks_assignment.py
+
+# ================================
+# Python Frameworks Assignment
+# ================================
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import streamlit as st
+
+# ------------------------
+# 1. Load / Create Dataset
+# ------------------------
+# For demo purposes, we'll create a small dataset
+data = {
+    "Name": ["Alice", "Brian", "Cathy", "David", "Eva", "Frank", "Grace", "Henry"],
+    "Age": [23, 25, 22, 30, 29, 24, 27, 26],
+    "Score": [85, 90, 88, 70, 95, 80, 78, 85],
+    "Department": ["IT", "HR", "Finance", "IT", "Finance", "HR", "Finance", "IT"]
+}
+
+df = pd.DataFrame(data)
+
+# ------------------------
+# 2. Data Manipulation
+# ------------------------
+# Summary statistics
+summary = df.describe()
+
+# Group by Department
+avg_scores = df.groupby("Department")["Score"].mean().reset_index()
+
+# ------------------------
+# 3. Visualization
+# ------------------------
+def plot_visuals():
+    # Barplot of average scores
+    plt.figure(figsize=(6, 4))
+    sns.barplot(x="Department", y="Score", data=avg_scores, palette="viridis")
+    plt.title("Average Score by Department")
+    st.pyplot(plt.gcf())
+
+    # Scatter plot Age vs Score
+    plt.figure(figsize=(6, 4))
+    sns.scatterplot(x="Age", y="Score", hue="Department", data=df, s=100)
+    plt.title("Age vs Score by Department")
+    st.pyplot(plt.gcf())
+
+# ------------------------
+# 4. Streamlit App
+# ------------------------
+def main():
+    st.title("Python Frameworks Assignment")
+    st.write("### Student Dataset")
+    st.dataframe(df)
+
+    st.write("### Summary Statistics")
+    st.dataframe(summary)
+
+    st.write("### Average Scores by Department")
+    st.dataframe(avg_scores)
+
+    st.write("### Visualizations")
+    plot_visuals()
+
+if __name__ == "__main__":
+    main()
+
+pip install pandas matplotlib seaborn streamlit
+
+streamlit run frameworks_assignment.py
